@@ -1,0 +1,27 @@
+#!/bin/sh
+# Full-screen browser (Cog / WPE WebKit straight on the HDMI output, no desktop)
+PIDF=/var/run/insa-kiosk.pid
+case "$1" in
+  start)
+    (
+      mkdir -p /tmp/xdg && chmod 700 /tmp/xdg
+      export XDG_RUNTIME_DIR=/tmp/xdg HOME=/tmp
+      export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
+      i=0; until wget -qO /dev/null http://127.0.0.1/api/state 2>/dev/null; do i=$((i+1)); [ $i -gt 90 ] && break; sleep 1; done
+      i=0; while ! ls /dev/dri/card* >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 60 ] && break; sleep 1; done
+      OPTS=""
+      cog --help-all 2>&1 | grep -q -- "--autoplay" && OPTS="--autoplay=allow"
+      while true; do
+        cog --platform=drm $OPTS http://127.0.0.1/splash
+        sleep 2
+      done
+    ) > /tmp/kiosk.log 2>&1 &
+    echo $! > $PIDF
+    ;;
+  stop)
+    [ -f $PIDF ] && kill "$(cat $PIDF)" 2>/dev/null
+    killall cog 2>/dev/null
+    rm -f $PIDF
+    ;;
+  restart) "$0" stop; sleep 1; "$0" start ;;
+esac

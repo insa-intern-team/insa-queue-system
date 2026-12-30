@@ -1,0 +1,12 @@
+#!/bin/sh
+# Put this file in your Buildroot overlay as  etc/init.d/S99insa  (and make it runnable: chmod +x)
+# The folder insa-queue goes in the overlay as  opt/insa-queue
+case "$1" in
+  start)
+    cd /opt/insa-queue || exit 1
+    ADMIN_PIN="${ADMIN_PIN:-1234}" PORT=80 python3 server.py > /tmp/insa.log 2>&1 &
+    ;;
+  stop)
+    killall python3 2>/dev/null
+    ;;
+esac

@@ -1,0 +1,16 @@
+# Buildroot build output (huge, can be rebuilt)
+output/
+dl/
+build/
+# Disk images: share through a GitHub Release instead
+*.img
+*.img.gz
+*.zip
+# Temporary and runtime files
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+state.json
+# SECRET: the real Wi-Fi password. Use wpa_supplicant.conf.example
+overlay/etc/wpa_supplicant.conf

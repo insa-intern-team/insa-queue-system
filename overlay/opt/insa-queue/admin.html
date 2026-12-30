@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSA · አስተዳዳሪ · Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#040a14;--pan:#081a2e;--ink:#e9f6ff;--mute:#7fa3bd;--c:#2ee6ff;--a:#ffb020;--g:#1fd67a;--r:#ff4d5e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px "Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.top h1{font-size:21px}
+.lobby-bar{background:var(--pan);border:1px solid var(--a);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lobby-bar small{color:var(--mute);display:block;font-size:12px}
+.lobby-bar b{font:700 22px Consolas,monospace;color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--pan);border:1px solid rgba(46,230,255,.3);border-radius:8px;padding:15px;display:flex;flex-direction:column;gap:10px}
+.card.closed{opacity:.55;border-color:rgba(255,77,94,.5)}
+.card.calling{border-color:var(--a);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.card.serving{border-color:var(--g)}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh b{font-size:20px}
+.badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.b-closed{background:rgba(255,77,94,.2);color:var(--r)}
+.b-idle{background:rgba(46,230,255,.15);color:var(--c)}
+.b-calling{background:rgba(255,176,32,.2);color:var(--a)}
+.b-serving{background:rgba(31,214,122,.2);color:var(--g)}
+.tk{font:700 42px Consolas,monospace;text-align:center;padding:8px 0;background:#040a14;border-radius:6px;border:1px solid rgba(46,230,255,.2)}
+.tk span{display:block;font:12px "Noto Sans Ethiopic",sans-serif;color:var(--mute);margin-top:2px}
+button{border-radius:6px;font:inherit;cursor:pointer;border:1px solid rgba(46,230,255,.4);background:none;color:var(--ink)}
+button:disabled{opacity:.3;cursor:not-allowed}
+.btn-next{min-height:54px;padding:10px 12px;background:var(--a);color:#241600;border:0;font-weight:800;font-size:15px;line-height:1.3}
+.btn-recv{min-height:54px;padding:10px 12px;background:var(--g);color:#02200f;border:0;font-weight:800;font-size:15px;line-height:1.3}
+.btn-tog{height:34px;font-size:13px;color:var(--mute)}
+.qbox{background:var(--pan);border:1px solid rgba(46,230,255,.3);border-radius:8px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:700 18px Consolas,monospace;border:1px solid rgba(46,230,255,.4);color:var(--c);padding:4px 12px;border-radius:6px}
+.add{height:38px;padding:0 14px;background:var(--c);color:#02202a;border:0;font-weight:800}
+.msg{background:rgba(255,176,32,.16);border:1px solid var(--a);color:#ffd58a;border-radius:6px;padding:10px 14px;margin-bottom:14px}.err{background:rgba(255,77,94,.16);border:1px solid var(--r);color:#ffb3bb;border-radius:6px;padding:10px 14px;margin-bottom:14px}.foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;font-size:13px}.foot a{color:var(--c)}.btn-tog.warn{color:var(--r);border-color:rgba(255,77,94,.5);padding:0 14px}
+</style></head>
+<body>
+<div class="top">
+  <h1>INSA · አስተዳዳሪ · ADMIN</h1>
+  <button class="add" onclick="addVisitor()">+ የሙከራ ደንበኛ ጨምር · Add Test Customer</button>
+</div>
+<div id="err" class="err" hidden></div>
+<div id="msg" class="msg" hidden></div>
+<div class="lobby-bar">
+  <div>
+    <small>በሎቢ ማያ ላይ አሁን የሚታየው · CURRENT LOBBY DISPLAY</small>
+    <b id="lobbyHero">Standby — Waiting for window call</b>
+  </div>
+  <div>
+    <small>በመጠባበቅ ላይ · IN LINE</small>
+    <b id="qCount" style="color:var(--c)">0</b>
+  </div>
+</div>
+<div class="grid" id="desks"></div>
+<div class="qbox">
+  <b>ቀጣይ በመስመር ላይ · Next in Line</b>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="foot"><span><a href="/lobby">ሎቢ ማያ · Lobby</a> · <a href="/join">ተራ ይያዙ · Join</a></span><button class="btn-tog warn" onclick="resetDay()">ቀኑን ዳግም አስጀምር · Reset day</button></div>
+<script>
+var $=function(s){return document.querySelector(s)},pin=null,S=null,mt=null;
+try{pin=sessionStorage.getItem("pin")}catch(e){}
+function ask(){pin=prompt("PIN / የይለፍ ቁጥር");if(pin===null)pin="";try{sessionStorage.setItem("pin",pin)}catch(e){}}
+function say(t){var m=$("#msg");m.textContent=t;m.hidden=false;clearTimeout(mt);mt=setTimeout(function(){m.hidden=true},4000)}
+function fail(t){var e=$("#err");e.textContent=t;e.hidden=!t}
+function post(path,body){body=body||{};body.pin=pin;
+  return fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){
+    if(r.status===401){fail("ትክክል ያልሆነ PIN · Wrong PIN");ask();return null}
+    fail("");return r.json()}).then(function(d){if(d&&d.desks){S=d;render()}return d}).catch(function(){fail("ከአገልጋዩ ጋር አልተገናኘም · Server not reachable")})}
+function act(a,n){return post("/api/admin",{a:a,n:n})}
+function addVisitor(){act("a",0)}
+function toggleWindow(n){act("t",n)}
+// PART 1: Finished & want a new customer -> the lobby calls the next in line
+function wantNext(n){var empty=S&&S.waiting===0;act("c",n).then(function(){if(empty)say("No customers waiting in line right now. Window "+n+" is ready.")})}
+// PART 2: Customer reached the window and is now being served
+function receivedCustomer(n){act("v",n)}
+function resetDay(){if(confirm("ሁሉንም ተራ ይሰርዛል። እርግጠኛ ነዎት? Reset everything?"))act("z",0)}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+  var calling=S.desks.filter(function(d){return d.open&&d.phase==="calling"}).map(function(d){return d.t===S.call.t&&d.n===S.call.n?d:null}).filter(Boolean)[0];
+  $("#qCount").textContent=S.waiting;
+  $("#lobbyHero").textContent=calling?("CALLING "+calling.t+" → Proceed to Window "+calling.n):"No active call (Windows serving / waiting)";
+  $("#chips").innerHTML=S.list.length?S.list.map(function(x){return '<div class="chip">'+E(x.t)+'</div>'}).join(""):'<span style="color:var(--mute)">Queue is empty</span>';
+  $("#desks").innerHTML=S.desks.map(function(d){
+    var ph=d.open?d.phase:"closed";
+    var badge=ph==="closed"?'<span class="badge b-closed">● ዝግ · CLOSED</span>'
+      :ph==="calling"?'<span class="badge b-calling">● እየጠራ · CALLING</span>'
+      :ph==="serving"?'<span class="badge b-serving">● አገልግሎት ላይ · SERVING</span>'
+      :'<span class="badge b-idle">● ዝግጁ · READY</span>';
+    var sub=ph==="closed"?"Window closed":ph==="calling"?"Waiting for customer to walk up":ph==="serving"?"Giving service right now":"Ready for next customer";
+    return '<div class="card '+ph+'">'
+      +'<div class="dh"><b>መስኮት '+d.n+'</b>'+badge+'</div>'
+      +'<div class="tk">'+E(d.t||"—")+'<span>'+sub+'</span></div>'
+      +'<button class="btn-next" onclick="wantNext('+d.n+')" '+(d.open?'':'disabled')+'>1. ጨርሻለሁ · አዲስ ደንበኛ ጥራ<br><small>Finished — Want Next Customer</small></button>'
+      +'<button class="btn-recv" onclick="receivedCustomer('+d.n+')" '+(ph==="calling"?'':'disabled')+'>2. ደንበኛ ደርሷል · አገልግሎት ላይ ነኝ<br><small>Customer Received — Giving Service</small></button>'
+      +(ph==="calling"?'<button class="btn-tog" onclick="act(\'r\','+d.n+')">እንደገና ጥራ · Call again</button>':'')
+      +'<button class="btn-tog" onclick="toggleWindow('+d.n+')">'+(d.open?'መስኮቱን ዝጋ · Close Window':'መስኮቱን ክፈት · Open Window')+'</button>'
+      +'</div>'}).join("");
+}
+function poll(){post("/api/admin/state")}
+ask_first();function ask_first(){if(pin===null)ask();poll()}
+setInterval(function(){if(!document.hidden)poll()},2000);
+</script>
+</body>
+</html>

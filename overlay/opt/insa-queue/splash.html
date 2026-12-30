@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>INSA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;cursor:none}
+body{display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+body.out{opacity:0}
+img{width:100vw;height:100vh;object-fit:contain;animation:in 1.2s ease both}
+@keyframes in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.bar{position:fixed;left:0;bottom:0;height:.7vh;width:0;background:linear-gradient(90deg,#e0342f,#3454b4);animation:go 6s linear forwards}
+@keyframes go{to{width:100%}}
+</style></head><body>
+<img src="/static/insa-logo.png" alt="INSA">
+<div class="bar"></div>
+<script>
+setTimeout(function(){document.body.className='out';setTimeout(function(){location.replace('/lobby')},600)},6*1000);
+</script>
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INSA · የጎብኝዎች ተራ</title>
+<style>
+:root{color-scheme:dark;--bg:#040a14;--pan:rgba(7,22,40,.8);--ink:#e9f6ff;--mute:#7fa3bd;--c:#2ee6ff;--a:#ffb020;--g:#1fd67a;--r:#ff4d5e;--f:"Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif;--h:"Chakra Petch","Noto Sans Ethiopic",Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{font-size:1.05vw;scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow:hidden;position:relative}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.3}
+.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:14rem;background:linear-gradient(180deg,transparent,rgba(46,230,255,.07),transparent);animation:sweep 7s linear infinite}
+@keyframes sweep{from{top:-14rem}to{top:100%}}
+.app{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:1.1rem;padding:1.2rem 2.2rem .8rem}
+.hud{position:relative;background:var(--pan);border:1px solid rgba(46,230,255,.28);border-radius:.3rem}
+.hud::before,.hud::after{content:"";position:absolute;width:1.7rem;height:1.7rem;border:0 solid var(--c)}
+.hud::before{left:-1px;top:-1px;border-width:.2rem 0 0 .2rem}.hud::after{right:-1px;bottom:-1px;border-width:0 .2rem .2rem 0}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:1.1rem}.brand svg{width:4rem;height:4rem}
+.brand b{font-family:var(--h);font-size:2.7rem;letter-spacing:.18em;display:block;line-height:1}
+.brand span{font-size:1.05rem;color:var(--mute)}
+.top{text-align:right}.top b{font-family:var(--h);font-size:2.6rem;line-height:1;color:var(--c)}.top span{display:block;font-size:1rem;color:var(--mute)}
+.on{display:inline-flex;align-items:center;gap:.6rem;font-size:1.05rem;color:var(--g)}.on i{width:.8rem;height:.8rem;border-radius:50%;background:var(--g);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+main{display:grid;grid-template-columns:2.5fr 1fr;gap:1.3rem;min-height:0}
+.L{display:grid;grid-template-rows:1fr auto auto;gap:1.1rem;min-height:0}
+.hero{display:grid;place-items:center;text-align:center;overflow:hidden;padding:1rem}
+.hero>div{position:relative;z-index:1}
+.lbl{font-size:2.2rem;font-weight:700;color:var(--c)}.lbl small{display:block;font-family:var(--h);font-size:1.35rem;letter-spacing:.3em;color:var(--mute)}
+.num{font-family:var(--h);font-weight:700;font-size:13.5rem;line-height:1.05;letter-spacing:.04em;text-shadow:0 0 2rem rgba(46,230,255,.55)}
+.go{display:inline-block;background:var(--a);color:#241600;border-radius:.4rem;padding:.45rem 2.4rem;font-size:3rem;font-weight:800}.go small{display:block;font-family:var(--h);font-size:1.05rem;font-weight:500;letter-spacing:.1em}
+.hero.pop{animation:flash 1.6s}.hero.pop .num{color:var(--a)}
+@keyframes flash{0%,40%{box-shadow:0 0 0 .3rem var(--a),0 0 4rem rgba(255,176,32,.6)}100%{box-shadow:none}}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem}.tile.off{opacity:.45}.tile.off i::before{background:var(--r)}.tile.off b{font-size:1.6rem}
+.tile{padding:.7rem 1rem}.tile i{font-style:normal;font-size:1.3rem;color:var(--mute);display:flex;align-items:center;gap:.5rem}.tile i::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--g)}
+.tile b{font-family:var(--h);font-size:3rem}.tile.hot{border-color:var(--a);background:rgba(255,176,32,.16)}.tile.hot i::before{background:var(--a);animation:blink .6s infinite}
+.next{display:flex;align-items:center;gap:1rem;padding:.7rem 1.1rem;font-size:1.5rem}.next>span{color:var(--mute);line-height:1.3}
+.chip{font-family:var(--h);font-weight:700;font-size:2.5rem;border:1px solid rgba(46,230,255,.4);color:var(--c);padding:.1rem .9rem;border-radius:.3rem;animation:in .5s both}
+@keyframes in{from{transform:translateX(2rem);opacity:0}}
+.R{display:grid;grid-template-rows:1fr auto;gap:1.1rem;min-height:0}
+.tips{overflow:hidden}
+.tip{position:absolute;inset:0;padding:1.4rem 1.5rem 1.8rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;opacity:0;transform:translateY(1.5rem);transition:opacity .7s,transform .7s}
+.tip.on2{opacity:1;transform:none}
+.tip em{font-style:normal;font-family:var(--h);letter-spacing:.2em;font-size:1rem;color:var(--c)}
+.tip svg{width:5.5rem;height:5.5rem;fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tip h2{font-size:2.1rem;line-height:1.25;font-weight:800}.tip p{font-size:1.2rem;line-height:1.5;color:var(--mute)}
+.bar{position:absolute;left:0;bottom:0;height:.3rem;background:var(--c);width:0}.bar.go2{animation:fill 8s linear}
+@keyframes fill{to{width:100%}}
+.two{display:grid;grid-template-columns:1fr;gap:.8rem}
+.box{padding:.6rem .8rem;display:flex;align-items:center;gap:.9rem}.box small{display:block;font-size:1rem;color:var(--mute)}.box b{font-size:1.2rem;line-height:1.3}
+.eq{display:flex;align-items:flex-end;gap:.25rem;height:3rem;width:5rem;flex:none}.eq s{flex:1;background:var(--c);height:30%;transition:height .6s;opacity:.85}
+.mins{font-family:var(--h);font-size:2.1rem;font-weight:700;color:var(--c);line-height:1}
+#qr{background:#fff;padding:.6rem;border-radius:.3rem;width:9rem;height:9rem;flex:none}#qr canvas,#qr img{image-rendering:pixelated}#qr img,#qr canvas{width:100%!important;height:100%!important}
+.tick{overflow:hidden;white-space:nowrap;font-size:1.35rem;padding:.55rem 0;border-top:1px solid rgba(46,230,255,.28);color:var(--mute)}
+.tick div{display:inline-block;padding-left:100%;animation:run 60s linear infinite}.tick b{color:var(--c);font-weight:400}
+@keyframes run{to{transform:translateX(-100%)}}
+@media (max-aspect-ratio:1/1){html{font-size:2.3vw}body{overflow:auto}.app{height:auto}main{grid-template-columns:1fr}.tips{min-height:30rem}}
+@media (prefers-reduced-motion:reduce){.scan::after,.tick div,.hero.pop,.on i{animation:none!important}}
+#adm{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:24px;font-size:16px;color:var(--ink);font-family:var(--f)}
+#adm[hidden]{display:none}
+.ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:22px;font-weight:700}.ah a{color:var(--c);font-size:16px;font-weight:400}
+.ro{color:var(--a);margin-bottom:12px}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.dc{padding:16px;border-color:rgba(255,77,94,.55)}.dc.op{border-color:rgba(31,214,122,.65)}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh b{font-size:22px}
+.tg{border:0;border-radius:6px;padding:10px 14px;font:inherit;font-weight:800;background:var(--r);color:#fff;cursor:pointer}.dc.op .tg{background:var(--g);color:#02200f}
+.dt{font-family:var(--h);font-size:48px;margin:10px 0}
+.db{display:grid;gap:8px}.db button{height:48px;border-radius:6px;border:1px solid rgba(46,230,255,.5);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.db button:first-child{background:var(--c);color:#02202a;font-weight:800}.db button:disabled,.ab:disabled,.tg:disabled{opacity:.35;cursor:not-allowed}
+.aq{margin-top:16px;padding:16px}.aq .chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.aq .chip{font-size:22px}
+.ab{height:48px;padding:0 18px;border-radius:6px;border:1px solid rgba(46,230,255,.5);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><div class="scan"></div>
+<div class="app">
+<header>
+<div class="brand"><svg viewBox="0 0 100 100" fill="none" stroke="#2ee6ff" stroke-width="4" stroke-linejoin="round"><path d="M50 6L88 20V50C88 74 70 90 50 96C30 90 12 74 12 50V20Z"/><circle cx="50" cy="44" r="9"/><path d="M50 53v18" stroke-linecap="round"/></svg><div><b>INSA</b><span>የመረጃ መረብ ደህንነት አስተዳደር · የጎብኝዎች ተራ</span></div></div>
+<div class="top"><b id="t1">--:--</b><span id="t2">የኢትዮጵያ ሰዓት</span><div class="on"><i></i>ሲስተም ንቁ · SYSTEM ONLINE</div></div>
+</header>
+<main>
+<section class="L">
+<div class="hud hero" id="hero"><div>
+<div class="lbl">አሁን እየተጠራ ያለ ቁጥር<small>NOW CALLING</small></div>
+<div class="num" id="hn">—</div>
+<div class="go"><span id="hw">—</span><small id="he"></small></div>
+</div></div>
+<div class="tiles" id="tiles"></div>
+<div class="hud next"><span>ቀጣይ<br>NEXT</span><div id="nq" style="display:flex;gap:.8rem"></div><span style="margin-left:auto;text-align:right">በመጠባበቅ ላይ<br><b id="wc" style="font-family:var(--h);font-size:2.4rem;color:var(--c)">0</b></span></div>
+</section>
+<section class="R">
+<div class="hud tips" id="tips">
+<div class="tip on2"><em>ጠቃሚ ምክር · TIP 1/4</em><svg viewBox="0 0 100 100"><rect x="22" y="44" width="56" height="42" rx="6"/><path d="M34 44V32a16 16 0 0132 0v12"/><circle cx="50" cy="65" r="4"/></svg><h2>ጠንካራ የይለፍ ቃል ይጠቀሙ</h2><p>ረጅም እና ልዩ የይለፍ ቃል ለእያንዳንዱ መለያ ይጠቀሙ። Use a long, unique password for every account.</p></div>
+<div class="tip"><em>ጠቃሚ ምክር · TIP 2/4</em><svg viewBox="0 0 100 100"><path d="M42 58l16-16M36 50l-10 10a12 12 0 0017 17l10-10M64 50l10-10a12 12 0 00-17-17L47 33"/><path d="M20 20l60 60" stroke="#ff4d5e"/></svg><h2>የማያውቁትን አገናኝ አይክፈቱ</h2><p>አጠራጣሪ መልዕክት ወይም አገናኝ ካዩ ከመክፈት ይቆጠቡ። Do not open suspicious links.</p></div>
+<div class="tip"><em>ጠቃሚ ምክር · TIP 3/4</em><svg viewBox="0 0 100 100"><path d="M50 8L84 20V48C84 70 68 84 50 92C32 84 16 70 16 48V20Z"/><path d="M36 50l10 10 18-20"/></svg><h2>ሁለት ደረጃ ማረጋገጫ ያብሩ</h2><p>ለመለያዎችዎ ተጨማሪ የደህንነት ደረጃ ይጨምሩ። Turn on two-step verification.</p></div>
+<div class="tip"><em>ጠቃሚ ምክር · TIP 4/4</em><svg viewBox="0 0 100 100"><path d="M80 50a30 30 0 01-52 20M20 50a30 30 0 0152-20"/><path d="M72 18v14H58M28 82V68h14"/></svg><h2>ሶፍትዌርዎን ያዘምኑ</h2><p>ዝመናዎች የደህንነት ክፍተቶችን ይዘጋሉ። Updates close security holes.</p></div>
+<div class="bar" id="bar"></div>
+</div>
+<div class="two">
+<div class="hud box"><div class="eq" id="eq"></div><div><small>አማካይ ጥበቃ</small><span class="mins" id="wm">1</span><b> ደቂቃ</b><small>MIN AVERAGE WAIT</small></div></div>
+<div class="hud box"><div id="qr"></div><div><small>ተራ ለመያዝ ስካን ያድርጉ</small><b>SCAN TO JOIN</b><small id="qu" style="font-family:var(--h);color:var(--c)"></small></div></div>
+</div>
+</section>
+</main>
+<div class="tick"><div>እንኳን ወደ INSA በደህና መጡ — Welcome to INSA &nbsp;<b>◆</b>&nbsp; ተራዎን በትዕግስት ይጠብቁ — Please wait for your turn &nbsp;<b>◆</b>&nbsp; ልዩ ድጋፍ የሚፈልጉ ወደ መስኮት 1 ይሂዱ — Special assistance: window 1 &nbsp;<b>◆</b>&nbsp; ተራ ለመያዝ QR ስካን ያድርጉ — Scan the QR to join</div></div>
+</div>
+<script src="/static/qrcode.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)},seq=41,ci=0,ac=null,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var C=[{n:1,t:"V-017"},{n:2,t:"V-039"},{n:3,t:"V-038"},{n:4,t:"V-040"}],Q=[];
+function tk(){return "V-"+String(seq++).padStart(3,"0")}
+for(var i=0;i<6;i++)Q.push(tk());
+function tiles(h){$("#tiles").innerHTML=C.map(function(c){return '<div class="hud tile'+(c.n===h?' hot':'')+'"><i>መስኮት '+c.n+'</i><b>'+c.t+'</b></div>'}).join("")}
+function nextq(){$("#nq").innerHTML=Q.slice(0,4).map(function(t){return '<div class="chip">'+t+'</div>'}).join("")}
+function chime(){if(!ac)return;[520,780,1040].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(ac.destination);var s=ac.currentTime+i*.16;g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.2,s+.03);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.start(s);o.stop(s+.45)})}
+function decode(el,fin){el.textContent=fin}
+function call(){var c=C[ci++%4],t=Q.shift();Q.push(tk());c.t=t;
+$("#hw").textContent="ወደ መስኮት "+c.n+" ይሂዱ";$("#he").textContent="PROCEED TO WINDOW "+c.n;
+var h=$("#hero");h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop");decode($("#hn"),t);
+tiles(c.n);nextq();chime();$("#wc").textContent=7+Math.floor(Math.random()*6);$("#wm").textContent=10+Math.floor(Math.random()*6)}
+document.addEventListener("click",function(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}});
+function clock(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")},e=((d.getHours()-6+24)%12)||12;$("#t1").textContent=e+":"+p(d.getMinutes());$("#t2").textContent="የኢትዮጵያ ሰዓት · "+p(d.getHours())+":"+p(d.getMinutes())}
+clock();setInterval(clock,1000);
+var T=document.querySelectorAll(".tip"),ti=0,B=$("#bar");
+function bar(){B.classList.remove("go2");void B.offsetWidth;B.classList.add("go2")}bar();
+setInterval(function(){T[ti].classList.remove("on2");ti=(ti+1)%T.length;T[ti].classList.add("on2");bar()},8000);
+var E=$("#eq");for(var j=0;j<14;j++)E.appendChild(document.createElement("s"));
+setInterval(function(){E.childNodes.forEach(function(s){s.style.height=(20+Math.random()*80)+"%"})},700);
+function qr(u){try{$("#qr").innerHTML="";new QRCode($("#qr"),{text:u,width:320,height:320,correctLevel:QRCode.CorrectLevel.L});$("#qu").textContent=u.replace("http://","")}catch(e){$("#qu").textContent=u}}
+var lh=location.hostname,local=(lh==="localhost"||lh==="127.0.0.1"||lh==="[::1]");
+if(!local)qr(location.origin+"/join");
+fetch("/api/info").then(function(r){return r.json()}).then(function(i){if(local)qr(i.join)}).catch(function(){if(local)qr(location.origin+"/join")});
+var cv=$("#rain"),x=cv.getContext("2d"),G="ሀለሐመሠረሰሸቀበተቸነአከወዘየደገጠጨጸፈ0123456789ABCDEF",cols,drops;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/22);drops=[];for(var i=0;i<cols;i++)drops.push(Math.random()*-40)}
+size();addEventListener("resize",size);
+function rain(){x.fillStyle="rgba(4,10,20,.14)";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#2ee6ff";x.font="18px monospace";
+for(var i=0;i<cols;i++){x.fillText(G[Math.floor(Math.random()*G.length)],i*22,drops[i]*22);if(drops[i]*22>cv.height&&Math.random()>.975)drops[i]=0;drops[i]++}}
+if(!RM)setInterval(rain,75);else{x.fillStyle="#2ee6ff";x.font="18px monospace";for(var k=0;k<60;k++)x.fillText(G[k%G.length],Math.random()*cv.width,Math.random()*cv.height)}
+</script>
+<script>
+var VQ=0;
+function say(txt,lc,next){try{var sy=window.speechSynthesis;if(!sy||!sy.getVoices().some(function(v){return v.lang.toLowerCase().indexOf(lc)===0})){next&&next();return}
+var u=new SpeechSynthesisUtterance(txt);u.lang=lc;u.rate=.9;u.onend=u.onerror=function(){next&&next()};sy.speak(u)}catch(e){next&&next()}}
+function playList(urls,id,done){if(id!==VQ)return;if(!urls.length){done(false);return}
+var a=new Audio(urls[0]);a.onended=function(){setTimeout(function(){playList(urls.slice(1),id,done)},90)};
+a.onerror=function(){done(true)};var p=a.play();if(p&&p.catch)p.catch(function(){done(true)})}
+function announce(t,n){var id=++VQ,num=parseInt(String(t).slice(2),10);if(!num||!n)return;var B="/static/voice/";
+function part(l,txt,lc,files,next){var once=false;playList(files.map(function(f){return B+l+"/"+f+".mp3"}),id,function(fail){if(once||id!==VQ)return;once=true;if(fail)say(txt,lc,next);else next&&next()})}
+part("am","ቁጥር ቪ "+num+" ወደ መስኮት "+n+" ይሂዱ","am",["intro","n"+num,"to","w"+n,"go"],function(){
+part("en","Number V "+num+", please go to window "+n,"en",["intro","n"+num,"to","w"+n],null)})}
+</script>
+<script>
+(function(){var last=null;
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(S){
+$("#tiles").innerHTML=S.desks.map(function(d){var hot=d.open&&d.phase==="calling";return '<div class="hud tile'+(!d.open?' off':hot?' hot':'')+'"><i>መስኮት '+d.n+'</i><b>'+(d.open?E(d.t||"—"):"ዝግ")+'</b></div>'}).join("");
+$("#nq").innerHTML=S.q.slice(0,4).map(function(t){return '<div class="chip">'+E(t)+'</div>'}).join("");
+$("#wc").textContent=S.waiting;$("#wm").textContent=S.avg;
+var c=S.call;if(c.id!==last){var first=last===null;last=c.id;$("#hw").textContent=c.n?"ወደ መስኮት "+c.n+" ይሂዱ":"—";$("#he").textContent=c.n?"PROCEED TO WINDOW "+c.n:"";
+if(first)$("#hn").textContent=c.t;else{var h=$("#hero");h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop");decode($("#hn"),c.t);chime();setTimeout(function(){announce(c.t,c.n)},800)}}}
+function poll(){fetch("/api/state").then(function(r){return r.json()}).then(render).catch(function(){})}
+poll();setInterval(poll,1500);
+})();
+</script>
+<script>
+/* Auto-refresh: if lobby.html on the Pi changes, this page reloads itself (no remote needed) */
+(function(){var cur=null;
+function chk(){fetch("/lobby",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+if(cur===null){cur=t}else if(t!==cur){location.reload()}}).catch(function(){})}
+chk();setInterval(chk,20000)})();
+</script>
+</body>
+</html>

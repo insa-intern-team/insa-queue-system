@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INSA · ተራ ይያዙ</title>
+<style>
+:root{color-scheme:dark;--bg:#040a14;--pan:#081a2e;--ink:#e9f6ff;--mute:#7fa3bd;--c:#2ee6ff;--a:#ffb020;--g:#1fd67a;--r:#ff4d5e;--f:"Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif;--h:"Chakra Petch","Noto Sans Ethiopic",monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;background-image:linear-gradient(rgba(46,230,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(46,230,255,.06) 1px,transparent 1px);background-size:28px 28px}
+.phone{position:relative;max-width:430px;min-height:100%;margin:0 auto;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+@media(min-width:700px){.phone{min-height:0;height:820px;margin:24px auto;border:1px solid rgba(46,230,255,.35);border-radius:28px;background:var(--bg)}}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:700;font-size:22px;letter-spacing:.16em}.logo svg{width:32px;height:32px}
+.lang{display:flex;border:1px solid rgba(46,230,255,.4);border-radius:6px;overflow:hidden}.lang button{background:none;border:0;color:var(--mute);padding:7px 12px;font:inherit;font-size:14px}.lang button.on{background:var(--c);color:#02202a;font-weight:800}
+.steps{display:flex;gap:6px}.steps s{flex:1;height:4px;border-radius:2px;background:rgba(46,230,255,.2);transition:.4s}.steps s.on{background:var(--c)}
+.scr{display:none;flex-direction:column;gap:14px;flex:1;animation:in .4s both}.scr.show{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:28px;line-height:1.25;font-weight:800}h2{font-size:24px;line-height:1.3;font-weight:800}p.m{color:var(--mute);line-height:1.5}
+.hud{position:relative;background:var(--pan);border:1px solid rgba(46,230,255,.3);border-radius:6px}
+.hud::before,.hud::after{content:"";position:absolute;width:16px;height:16px;border:0 solid var(--c)}.hud::before{left:-1px;top:-1px;border-width:2px 0 0 2px}.hud::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.btn{height:56px;border-radius:6px;background:var(--c);color:#02202a;font:inherit;font-weight:800;font-size:18px;border:0;width:100%}
+.btn:active{transform:scale(.98)}
+.ghost{height:48px;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:16px;border:1px solid rgba(46,230,255,.4);width:100%}
+.lnk{background:none;border:0;color:var(--c);font:inherit;font-size:15px;padding:10px;text-decoration:underline}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sv{min-height:128px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:center;cursor:pointer}
+.sv svg{width:40px;height:40px;fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sv:active{border-color:var(--a)}
+.tk{padding:18px;text-align:center}.tk small{color:var(--mute);font-size:14px}
+.tn{font-family:var(--h);font-weight:700;font-size:64px;line-height:1.1;letter-spacing:.05em;text-shadow:0 0 22px rgba(46,230,255,.5)}
+.ring{position:relative;width:170px;height:170px;margin:0 auto}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:10}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font-family:var(--h);font-size:54px;line-height:1}.ring span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .hud{padding:12px;text-align:center}.two b{font-family:var(--h);font-size:26px;color:var(--c);display:block}.two small{color:var(--mute);font-size:13px}
+.pr{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}.pr i{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;text-align:center}.pr i::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--mute)}.pr i.on{color:var(--c)}.pr i.on::before{background:var(--c);border-color:var(--c)}
+.bn{background:rgba(255,176,32,.16);border:1px solid var(--a);border-radius:6px;padding:12px;color:#ffd58a;font-weight:700;animation:in .4s both}
+.tip{padding:12px 14px;font-size:14px;color:var(--mute);line-height:1.5}.tip b{color:var(--c);font-weight:700}
+.called{position:absolute;inset:0;z-index:5;background:var(--a);color:#241600;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px}
+.called.show{display:flex;animation:pulse 1.2s infinite}.called .tn{color:#241600;text-shadow:none;font-size:84px}.called h2{font-size:34px}.called .w{font-size:30px;font-weight:800;background:#241600;color:var(--a);padding:10px 22px;border-radius:6px}
+@keyframes pulse{50%{background:#ffc75a}}
+@media (prefers-reduced-motion:reduce){.called.show,.scr{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="top"><div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#2ee6ff" stroke-width="5" stroke-linejoin="round"><path d="M50 6L88 20V50C88 74 70 90 50 96C30 90 12 74 12 50V20Z"/><circle cx="50" cy="44" r="9"/><path d="M50 53v18" stroke-linecap="round"/></svg>INSA</div>
+<div class="lang"><button id="lam" class="on">አማርኛ</button><button id="len">EN</button></div></div>
+<div class="steps" id="steps"><s></s><s></s></div>
+
+<section class="scr show" id="s0"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px"><h1 data-i="wt"></h1><p class="m" data-i="ws"></p></div><button class="btn" id="go0" data-i="st"></button></section>
+
+<section class="scr" id="s1"><h2 data-i="pk"></h2>
+<div class="grid">
+<button class="hud sv" data-s="0"><svg viewBox="0 0 100 100"><rect x="14" y="22" width="72" height="64" rx="8"/><path d="M14 44h72M34 12v18M66 12v18"/></svg><span data-i="v0"></span></button>
+<button class="hud sv" data-s="1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 44v26M50 30v2"/></svg><span data-i="v2"></span></button>
+<button class="hud sv" data-s="2" style="grid-column:1/3"><svg viewBox="0 0 100 100"><circle cx="24" cy="50" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="76" cy="50" r="5"/></svg><span data-i="v3"></span></button>
+</div></section>
+
+<section class="scr" id="s3">
+<div class="hud tk"><small data-i="yn"></small><div class="tn" id="tn">V-042</div><small id="sv"></small></div>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#0e2a44"/><circle id="rg" cx="60" cy="60" r="52" stroke="#2ee6ff" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="transition:stroke-dashoffset 1s"/></svg><div><b id="ah">7</b><span id="al"></span></div></div>
+<div class="two"><div class="hud"><b id="eta">18</b><small data-i="em"></small></div><div class="hud"><b id="nw">V-034</b><small data-i="ns"></small></div></div>
+<div class="pr" id="pr"><i class="on" data-i="p1"></i><i data-i="p2"></i><i data-i="p3"></i></div>
+<div class="bn" id="bn" hidden></div>
+<div class="hud tip" id="tp"></div>
+<button class="ghost" id="cx" data-i="lv"></button></section>
+
+<section class="scr" id="s5"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px"><h2 data-i="cd"></h2></div><button class="btn" id="again" data-i="ag"></button></section>
+
+<div class="called" id="cl"><h2 data-i="cl"></h2><div class="tn" id="ctn">V-042</div><div class="w" id="cw"></div></div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var L={am:{wt:"እንኳን ወደ INSA በደህና መጡ",ws:"ተራ ለመያዝ ሁለት ንኪዎች ብቻ። ተራዎ ሲደርስ በዚህ ገጽ እንነግርዎታለን፤ ገጹን ክፍት ያድርጉ።",st:"ጀምር",pk:"ምን አገልግሎት ይፈልጋሉ?",v0:"ቀጠሮ አለኝ",v2:"መረጃ ማግኘት",v3:"ሌላ",yn:"ቁጥርዎ",al:"ሰዎች ከፊትዎ",em:"ግምታዊ ደቂቃ",ns:"አሁን እየተጠራ",p1:"ተመዝግበዋል",p2:"እየቀረበ",p3:"ተጠርተዋል",lv:"ተራዬን ሰርዝ",sure:"እርግጠኛ ነዎት? እንደገና ይንኩ",near:"ተራዎ ቀርቧል። ወደ ሎቢው ይቅረቡ።",cl:"ተጠርተዋል!",win:"ወደ መስኮት # ይሂዱ",cd:"ተራዎ ተሰርዟል",ag:"እንደገና ጀምር",tp:["ጠንካራ የይለፍ ቃል ይጠቀሙ።","የማያውቁትን አገናኝ አይክፈቱ።","ሁለት ደረጃ ማረጋገጫ ያብሩ።","ሶፍትዌርዎን ያዘምኑ።"],tl:"ጠቃሚ ምክር"},
+en:{wt:"Welcome to INSA",ws:"Join in two taps. We tell you on this page when your turn comes, so keep it open.",st:"Start",pk:"What do you need?",v0:"I have an appointment",v2:"Get information",v3:"Something else",yn:"Your number",al:"people ahead of you",em:"est. minutes",ns:"now serving",p1:"Registered",p2:"Almost",p3:"Called",lv:"Leave queue",sure:"Are you sure? Tap again",near:"Your turn is near. Head to the lobby.",cl:"You are called!",win:"Go to window #",cd:"Your turn was cancelled",ag:"Start again",tp:["Use a long, unique password.","Do not open unknown links.","Turn on two-step verification.","Keep your software updated."],tl:"Tip"}};
+var lang="am",scr=0,my=0;
+var SV=["v0","v2","v3"],SK=["appointment","info","other"],tkt="",start=1,ahead=0,eta=1,now="-",tmr=null,ac=null,sure=false,ti=0,prev=99,svc=0;
+function T(k){return L[lang][k]}
+function api(p,b){return fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{}).then(function(r){return r.json()})}
+function ap(){document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T(e.dataset.i)});$("#lam").className=lang==="am"?"on":"";$("#len").className=lang==="en"?"on":"";document.documentElement.lang=lang;if(scr===3)draw()}
+function show(n){scr=n;document.querySelectorAll(".scr").forEach(function(s){s.classList.remove("show")});$("#s"+n).classList.add("show");var k=n===1?1:n>=3?2:0;document.querySelectorAll("#steps s").forEach(function(s,i){s.className=i<k?"on":""});ap()}
+function beep(){if(!ac)return;[600,900].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(ac.destination);var s=ac.currentTime+i*.2;g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.3,s+.03);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.start(s);o.stop(s+.45)})}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function keep(v){try{v?localStorage.setItem("insa_t",JSON.stringify(v)):localStorage.removeItem("insa_t")}catch(e){}}
+function draw(){$("#tn").textContent=tkt;$("#sv").textContent=T(SV[svc]);$("#ah").textContent=ahead;$("#al").textContent=T("al");
+$("#eta").textContent=eta;$("#nw").textContent=now;
+$("#rg").style.strokeDashoffset=327*(start?ahead/start:0);
+var p=document.querySelectorAll("#pr i");p[0].className="on";p[1].className=ahead<=3?"on":"";p[2].className=ahead===0?"on":"";
+var b=$("#bn");if(ahead<=3&&ahead>0){b.hidden=false;b.textContent=T("near")}else b.hidden=true;
+$("#tp").innerHTML="<b>"+T("tl")+":</b> "+T("tp")[ti%4];
+$("#cx").textContent=sure?T("sure"):T("lv")}
+function stop(){clearInterval(tmr);tmr=null}
+function poll(){if(!tkt)return;api("/api/ticket?t="+encodeURIComponent(tkt)).then(function(r){
+if(r.status==="gone"){stop();keep(null);tkt="";show(5);return}
+ahead=r.ahead;now=r.now;eta=r.eta||1;if(ahead>start)start=ahead;
+if(r.status==="called"){stop();keep(null);$("#ctn").textContent=tkt;$("#cw").textContent=T("win").replace("#",r.desk);$("#cl").classList.add("show");beep();buzz([400,150,400,150,600]);return}
+if(ahead<=3&&prev>3){beep();buzz([200,100,200])}prev=ahead;draw()}).catch(function(){})}
+function run(){stop();prev=99;poll();tmr=setInterval(poll,3000)}
+function join(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+api("/api/join",{service:SK[svc]}).then(function(r){if(!r.t)return;tkt=r.t;start=1;ahead=0;sure=false;keep({t:tkt,s:svc});show(3);run()}).catch(function(){})}
+$("#lam").onclick=function(){lang="am";ap()};$("#len").onclick=function(){lang="en";ap()};
+$("#go0").onclick=function(){show(1)};
+document.querySelectorAll(".sv").forEach(function(b){b.onclick=function(){svc=+b.dataset.s;join()}});
+$("#cx").onclick=function(){if(!sure){sure=true;draw();setTimeout(function(){sure=false;if(scr===3)draw()},3000);return}stop();api("/api/leave",{t:tkt});keep(null);tkt="";sure=false;show(5)};
+$("#again").onclick=function(){show(0)};
+$("#cl").onclick=function(){$("#cl").classList.remove("show");show(0)};
+setInterval(function(){ti++;if(scr===3)draw()},6000);
+try{var sv=JSON.parse(localStorage.getItem("insa_t")||"null");if(sv&&sv.t){tkt=sv.t;svc=sv.s||0;show(3);run()}}catch(e){}
+ap();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Copy to wpa_supplicant.conf and put the real hotspot password in it.
+# The real file is ignored by Git so the password is never uploaded.
+country=ET
+network={
+    ssid="Mercy"
+    psk="CHANGE_ME"
+    key_mgmt=WPA-PSK
+    scan_ssid=1
+}
