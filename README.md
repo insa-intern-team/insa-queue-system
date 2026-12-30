@@ -141,9 +141,10 @@ queue statistics.
 
 ## Team
 
-- Etsub Dessalegn
-- Sara Feresebhat
-- Mihret Seifu
 - Betel Yohannes
+- Etsub Dessalegn
+- Mihret Seifu
+- Sara Feresebhat
+
 
 INSA embedded systems team.
